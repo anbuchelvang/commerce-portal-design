@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Portal - Basic Design</title>
+    <style>
+        /* Basic Reset and Setup */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* 1. Menu and Navigation */
+        header {
+            background-color: #232f3e; /* Amazon/Flipkart-like header color */
+            color: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        nav ul li {
+            margin-right: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff9900; /* Highlight color */
+        }
+
+        /* Main Content Styling */
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            color: #007185;
+        }
+
+        /* 2. Form Styling and Validation Structure */
+        .form-section {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .form-box {
+            flex: 1;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important for padding/width calculation */
+        }
+
+        button {
+            background-color: #ff9900;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #e68a00;
+        }
+
+        /* Input Field Validation Check (Basic HTML5) */
+        /* The 'required' attribute in HTML performs basic validation */
+        input:invalid {
+            border-color: red;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.3);
+        }
+        
+        /* 3. Account Dashboard Sections */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-item {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        .dashboard-item h3 {
+            margin-top: 0;
+            color: #c45500;
+        }
+
+        .list-item {
+            border-bottom: 1px dashed #ddd;
+            padding: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .review-box {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#home">🏠 Home</a></li>
+                <li><a href="#products">🛍️ Product Items</a></li>
+                <li><a href="#contact">📞 Contact Us</a></li>
+                <li><a href="#about">ℹ️ About Us</a></li>
+                <li><a href="#account">👤 My Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container" id="home">
+        <h1>Welcome to the E-Commerce Portal</h1>
+        <p>Your one-stop shop for everything!</p>
+    </div>
+
+    <div class="container" id="account">
+        <h2>👤 Account Access</h2>
+        
+        <div class="form-section">
+            
+            <div class="form-box">
+                <h3>Log In</h3>
+                <form onsubmit="alert('Login Attempted! (Needs Backend)'); return false;">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required placeholder="Enter your email">
+                    
+                    <label for="login-password">Password:</label>
+                    <input type="password" id="login-password" name="password" required minlength="6" placeholder="Enter password">
+                    
+                    <button type="submit">Login</button>
+                    <p style="font-size: 0.8em; color: gray;">*Note: Basic HTML validation for 'required' fields and email format is enabled.</p>
+                </form>
+            </div>
+
+            <div class="form-box">
+                <h3>Register</h3>
+                <form onsubmit="alert('Registration Attempted! (Needs Backend)'); return false;">
+                    <label for="reg-name">Full Name:</label>
+                    <input type="text" id="reg-name" name="name" required placeholder="Your full name">
+
+                    <label for="reg-email">Email:</label>
+                    <input type="email" id="reg-email" name="email" required placeholder="Enter your email">
+                    
+                    <label for="reg-password">Password:</label>
+                    <input type="password" id="reg-password" name="password" required minlength="8" placeholder="Must be at least 8 characters">
+                    
+                    <button type="submit">Register</button>
+                    <p style="font-size: 0.8em; color: gray;">*Password requires a minimum of 8 characters.</p>
+                </form>
+            </div>
+        </div>
+
+        <hr>
+
+        <h2>🛒 Account Dashboard</h2>
+        <div class="dashboard-grid">
+            
+            <div class="dashboard-item">
+                <h3>📦 Orders List</h3>
+                <div class="list-item">Order #1001 - Delivered (2025-10-20)</div>
+                <div class="list-item">Order #1002 - Shipped (2025-11-01)</div>
+                <div class="list-item">Order #1003 - Processing (2025-11-13)</div>
+            </div>
+
+            <div class="dashboard-item">
+                <h3>💖 Wishlist</h3>
+                <div class="list-item">Product A - Price: $49.99</div>
+                <div class="list-item">Product B - Price: $19.50</div>
+                <div class="list-item">Product C - Price: $120.00</div>
+            </div>
+
+            <div class="dashboard-item">
+                <h3>⭐ Comments & Reviews</h3>
+                <p><strong>Your Recent Review on "Smart Watch"</strong></p>
+                <div class="review-box">
+                    "Great product! The battery life is amazing. (5 Stars)"
+                </div>
+                <p>See all your 5 reviews.</p>
+            </div>
+
+            <div class="dashboard-item">
+                <h3>🤝 Customer Care & Reporting</h3>
+                <p>Need help with a product or order?</p>
+                <ul>
+                    <li><a href="#">Contact Support via Chat</a></li>
+                    <li><a href="#">Request a Call Back</a></li>
+                    <li><a href="#">Report a Transaction Issue</a></li>
+                    <li><a href="#">Track a Return</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container" id="contact">
+        <h2>📞 Contact Us</h2>
+        <p>Email: support@portal.com | Phone: +1-800-555-1234</p>
+    </div>
+
+    <div class="container" id="about">
+        <h2>ℹ️ About Us</h2>
+        <p>We are committed to providing the best online shopping experience since 2025.</p>
+    </div>
+
+</body>
+</html>
